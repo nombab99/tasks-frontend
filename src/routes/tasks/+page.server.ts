@@ -61,9 +61,6 @@ export const actions: Actions = {
             mutation ($input: CreateTaskInput!) {
                 createTask(input: $input) {
                     taskId
-                    title
-                    status
-                    dueDate
                 }
             }
         `;
@@ -71,6 +68,39 @@ export const actions: Actions = {
         await graphqlRequest(mutation, {
             input: { title, description, status, dueDate }
         });
+
+        return { success: true };
+    },
+
+    updateStatus: async ({ request }) => {
+        const form = await request.formData();
+        const taskId = form.get('taskId') as string;
+        const status = form.get('status') as string;
+
+        const mutation = `
+            mutation ($taskId: ID!, $status: String!) {
+                updateTaskStatus(taskId: $taskId, status: $status) {
+                    taskId
+                }
+            }
+        `;
+
+        await graphqlRequest(mutation, { taskId, status });
+
+        return { success: true };
+    },
+
+    deleteTask: async ({ request }) => {
+        const form = await request.formData();
+        const taskId = form.get('taskId') as string;
+
+        const mutation = `
+            mutation ($taskId: ID!) {
+                deleteTask(taskId: $taskId)
+            }
+        `;
+
+        await graphqlRequest(mutation, { taskId });
 
         return { success: true };
     }

@@ -19,12 +19,43 @@
 
 <ul>
     {#each data.tasks as task}
-        <li>
+        <li style="margin-bottom: 1rem;">
             <strong>{task.title}</strong>
-            ({task.status}) – due {task.dueDate}
+            <br />
+            Status: {task.status}
+            <br />
+            Due: {task.dueDate}
+
+            <!-- Update status -->
+            <form method="POST" style="display:inline;">
+                <input type="hidden" name="taskId" value={task.taskId} />
+                <select name="status">
+                    <option value="NEW">NEW</option>
+                    <option value="IN_PROGRESS">IN_PROGRESS</option>
+                    <option value="DONE">DONE</option>
+                </select>
+                <button formaction="?/updateStatus">
+                    Update
+                </button>
+            </form>
+
+            <!-- Delete -->
+            <form method="POST" style="display:inline;">
+                <input type="hidden" name="taskId" value={task.taskId} />
+                <button
+                    formaction="?/deleteTask"
+                    on:click={() => confirm('Delete this task?')}
+                >
+                    Delete
+                </button>
+            </form>
+
+            <!-- Detail link -->
+            <a href={`/tasks/${task.taskId}`}>View</a>
         </li>
     {/each}
 </ul>
+
 
 <h2>Create Task</h2>
 
