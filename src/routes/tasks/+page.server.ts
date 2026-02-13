@@ -1,28 +1,11 @@
 // src/routes/tasks/+page.server.ts
 import type { PageServerLoad, Actions } from './$types';
 import { error, fail } from '@sveltejs/kit';
+import { graphqlRequest } from '$lib/server/graphql';
+
 
 const GRAPHQL_URL = 'http://localhost:8080/graphql';
 
-async function graphqlRequest(
-    query: string,
-    variables: Record<string, unknown> = {}
-) {
-    const res = await fetch(GRAPHQL_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query, variables })
-    });
-
-    const json = await res.json();
-
-    if (json.errors) {
-        console.error(json.errors);
-        throw error(500, 'GraphQL request failed');
-    }
-
-    return json.data;
-}
 
 export const load: PageServerLoad = async () => {
     const query = `
