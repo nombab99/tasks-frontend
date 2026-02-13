@@ -1,77 +1,92 @@
 <script lang="ts">
-    export let data;
+	import { onMount } from 'svelte';
+	import { page } from '$app/stores';
+	import { get } from 'svelte/store';
+
+	type Comment = {
+		commentId: string;
+		text: string;
+		createdDate: string;
+	};
+
+	type Task = {
+		taskId: string;
+		title: string;
+		description?: string;
+		status: string;
+		dueDate: string;
+		comments: Comment[];
+	};
+
+	let task: Task | null = null;
+	let newStatus = '';
+
+	async function loadTask() {
+		const { taskId } = get(page).params;
+
+		const res = await fetch(`/api/tasks/${taskId}`);
+		task = await res.json();
+
+		if (task) newStatus = task.status;
+	}
+
+	onMount(loadTask);
+
+	// Update status
+	async function updateStatus() {
+		if (!task) return;
+
+		await fetch(`/api/tasks/${task.taskId}`, {
+			method: 'PATCH',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ status: newStatus })
+		});
+
+		await loadTask();
+	}
+
+	// Delete task
+	async function deleteTask() {
+		if (!task) return;
+		if (!confirm('Delete this task?')) return;
+
+		await fetch(`/api/tasks/${task.taskId}`, {
+			method: 'DELETE'
+		});
+
+		// Redirect back to tasks list
+		window.location.href = '/tasks';
+	}
 </script>
 
-<a href="/tasks">← Back</a>
+<a href="/tasks">← Back to list</a>
 
-<h1>{data.task.title}</h1>
+{#if task}
+	<h1>{task.title}</h1>
 
-<p><strong>Status:</strong> {data.task.status}</p>
-<p><strong>Due:</strong> {data.task.dueDate}</p>
+	<p><strong>Status:</strong> {task.status}</p>
+	<p><strong>Due:</strong> {task.dueDate}</p>
+	<p>{task.description}</p>
 
-<p>{data.task.description}</p>
+	<h2>Manage Task</h2>
+	<select bind:value={newStatus}>
+		<option value="NEW">NEW</option>
+		<option value="IN_PROGRESS">IN_PROGRESS</option>
+		<option value="DONE">DONE</option>
+	</select>
+	<button on:click={updateStatus}>Update Status</button>
+	<button on:click={deleteTask} style="margin-left: 1rem; color: red;">Delete Task</button>
 
-<h2>Comments</h2>
-
-<ul>
-    {#each data.task.comments as comment}
-        <li>
-            {comment.text}
-            <br />
-            <small>{comment.createdDate}</small>
-        </li>
-    {/each}
-</ul>
-
-<style>
-    :global(body) {
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-        background-color: #f5f5f5;
-        color: #2e2e2e;
-        margin: 0;
-    }
-
-    h1 {
-        font-weight: 600;
-        margin-bottom: 0.5rem;
-    }
-
-    a {
-        color: #555;
-        text-decoration: none;
-        font-size: 0.9rem;
-    }
-
-    a:hover {
-        text-decoration: underline;
-    }
-
-    ul {
-        list-style: none;
-        padding: 0;
-    }
-
-    li {
-        background: #ffffff;
-        border: 1px solid #e2e2e2;
-        border-radius: 8px;
-        padding: 0.75rem;
-        margin-bottom: 0.75rem;
-        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-    }
-
-    small {
-        color: #777;
-        font-size: 0.75rem;
-    }
-
-    p {
-        margin: 0.4rem 0;
-    }
-
-    h2 {
-        margin-top: 2rem;
-        font-size: 1.1rem;
-        font-weight: 600;
-    }
-</style>
+	<h2>Comments</h2>
+	<ul>
+		{#each task.comments as comment}
+			<li>
+				{comment.text}
+				<br />
+				<small>{comment.createdDate}</small>
+			</li>
+		{/each}
+	</ul>
+{:else}
+	<p>Loading task...</p>
+{/if}

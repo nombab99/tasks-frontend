@@ -1,0 +1,67 @@
+import type { RequestHandler } from './$types';
+import { json } from '@sveltejs/kit';
+import { graphqlRequest } from '$lib/server/graphql';
+
+export const GET: RequestHandler = async ({ params }) => {
+    const query = `
+        query ($taskId: ID) {
+            tasks(taskId: $taskId) {
+                taskId
+                title
+                description
+                status
+                dueDate
+                comments {
+                    commentId
+                    text
+                    createdDate
+                }
+            }
+        }
+    `;
+
+    const data = await graphqlRequest(query, { taskId: params.taskId });
+
+    if (!data.tasks || data.tasks.length === 0) {
+        return json({ error: 'Task not found' }, { status: 404 });
+    }
+
+    return json(data.tasks[0]);
+};
+
+// PATCH (update status)
+export const PATCH: RequestHandler = async ({ params, request }) => {
+    const body = await request.json();
+
+    if (!body.status) {
+		return json({ error: 'Missing status' }, { status: 400 });
+	}
+
+    const mutation = `
+        mutation ($taskId: ID!, $status: String!) {
+            updateTaskStatus(taskId: $taskId, status: $status) {
+                taskId
+            }
+        }
+    `;
+
+    await graphqlRequest(mutation, {
+        taskId: params.taskId,
+        status: body.status
+    });
+
+    return json({ success: true });
+};
+
+// DELETE (delete task)
+export const DELETE: RequestHandler = async ({ params }) => {
+    const mutation = `
+        mutation ($taskId: ID!) {
+            deleteTask(taskId: $taskId)
+        }
+    `;
+
+    await graphqlRequest(mutation, { taskId: params.taskId });
+
+    return json({ success: true });
+};
