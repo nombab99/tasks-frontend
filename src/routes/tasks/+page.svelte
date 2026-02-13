@@ -43,23 +43,22 @@
 
 <h1>Tasks</h1>
 
-<ul>
+<ul class="task-list">
 	{#each tasks as task}
-		<li style="margin-bottom: 1rem;">
-			<strong>{task.title}</strong>
-			<br />
-			Status: {task.status}
-			<br />
-			Due: {task.dueDate}
-			<br />
-			<a href={`/tasks/${task.taskId}`}>View / Manage</a>
+		<li class="task-card">
+			<div class="task-header">
+				<strong>{task.title}</strong>
+				<span class="task-status">{task.status}</span>
+			</div>
+			<div class="task-meta">Due: {task.dueDate}</div>
+			<a class="button" href={`/tasks/${task.taskId}`}>View / Manage</a>
 		</li>
 	{/each}
 </ul>
 
 <h2>Create Task</h2>
 
-<div style="margin-top: 1rem;">
+<div class="create-task">
 	<input
 		placeholder="Title"
 		bind:value={title}
@@ -83,7 +82,101 @@
 		required
 	/>
 
-	<button on:click={createTask}>
-		Create Task
-	</button>
+	<button on:click={createTask}>Create Task</button>
 </div>
+
+<style>
+	body {
+		font-family: system-ui, sans-serif;
+		background: #f4f4f4;
+		margin: 0;
+		padding: 1rem;
+		color: #333;
+	}
+
+	h1, h2 {
+		margin-bottom: 1rem;
+	}
+
+	.task-list {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 2rem 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		gap: 1rem;
+	}
+
+	.task-card {
+		background: #fff;
+		padding: 1rem;
+		border-radius: 10px;
+		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+
+	.task-header {
+		display: flex;
+		justify-content: space-between;
+		margin-bottom: 0.5rem;
+		font-size: 1.1rem;
+	}
+
+	.task-status {
+		font-weight: bold;
+		color: #0070f3;
+	}
+
+	.task-meta {
+		font-size: 0.9rem;
+		color: #666;
+		margin-bottom: 0.5rem;
+	}
+
+	.button {
+		background: #0070f3;
+		color: white;
+		padding: 0.5rem 1rem;
+		border-radius: 5px;
+		text-decoration: none;
+		text-align: center;
+		font-size: 0.9rem;
+		align-self: flex-start;
+	}
+
+	.button:hover {
+		background: #005bb5;
+	}
+
+	.create-task {
+		background: #fff;
+		padding: 1rem;
+		border-radius: 10px;
+		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	input, select {
+		padding: 0.5rem;
+		border-radius: 5px;
+		border: 1px solid #ccc;
+		flex: 1 1 150px;
+	}
+
+	button {
+		background: #38a169;
+		color: white;
+		border: none;
+		padding: 0.5rem 1rem;
+		border-radius: 5px;
+		cursor: pointer;
+	}
+
+	button:hover {
+		background: #2f855a;
+	}
+</style>

@@ -32,7 +32,6 @@
 
 	onMount(loadTask);
 
-	// Update status
 	async function updateStatus() {
 		if (!task) return;
 
@@ -45,48 +44,134 @@
 		await loadTask();
 	}
 
-	// Delete task
 	async function deleteTask() {
 		if (!task) return;
 		if (!confirm('Delete this task?')) return;
 
-		await fetch(`/api/tasks/${task.taskId}`, {
-			method: 'DELETE'
-		});
+		await fetch(`/api/tasks/${task.taskId}`, { method: 'DELETE' });
 
-		// Redirect back to tasks list
 		window.location.href = '/tasks';
 	}
 </script>
 
-<a href="/tasks">← Back to list</a>
+<a href="/tasks" class="back-link">← Back to list</a>
 
 {#if task}
-	<h1>{task.title}</h1>
+	<div class="task-detail">
+		<h1>{task.title}</h1>
 
-	<p><strong>Status:</strong> {task.status}</p>
-	<p><strong>Due:</strong> {task.dueDate}</p>
-	<p>{task.description}</p>
+		<div class="task-meta">
+			<p><strong>Status:</strong> {task.status}</p>
+			<p><strong>Due:</strong> {task.dueDate}</p>
+		</div>
 
-	<h2>Manage Task</h2>
-	<select bind:value={newStatus}>
-		<option value="NEW">NEW</option>
-		<option value="IN_PROGRESS">IN_PROGRESS</option>
-		<option value="DONE">DONE</option>
-	</select>
-	<button on:click={updateStatus}>Update Status</button>
-	<button on:click={deleteTask} style="margin-left: 1rem; color: red;">Delete Task</button>
+		<p class="description">{task.description}</p>
 
-	<h2>Comments</h2>
-	<ul>
-		{#each task.comments as comment}
-			<li>
-				{comment.text}
-				<br />
-				<small>{comment.createdDate}</small>
-			</li>
-		{/each}
-	</ul>
+		<div class="manage-task">
+			<select bind:value={newStatus}>
+				<option value="NEW">NEW</option>
+				<option value="IN_PROGRESS">IN_PROGRESS</option>
+				<option value="DONE">DONE</option>
+			</select>
+			<button on:click={updateStatus}>Update Status</button>
+			<button on:click={deleteTask} class="delete">Delete Task</button>
+		</div>
+
+		<h2>Comments</h2>
+		<ul class="comments">
+			{#each task.comments as comment}
+				<li>
+					{comment.text}
+					<br />
+					<small>{comment.createdDate}</small>
+				</li>
+			{/each}
+		</ul>
+	</div>
 {:else}
 	<p>Loading task...</p>
 {/if}
+
+<style>
+	body {
+		font-family: system-ui, sans-serif;
+		background: #f4f4f4;
+		margin: 0;
+		padding: 1rem;
+		color: #333;
+	}
+
+	.back-link {
+		display: inline-block;
+		margin-bottom: 1rem;
+		color: #0070f3;
+		text-decoration: none;
+	}
+
+	.back-link:hover {
+		text-decoration: underline;
+	}
+
+	.task-detail {
+		background: #fff;
+		padding: 1.5rem;
+		border-radius: 10px;
+		box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+		max-width: 600px;
+		margin: 0 auto;
+	}
+
+	.task-meta p {
+		margin: 0.2rem 0;
+		color: #666;
+	}
+
+	.description {
+		margin: 1rem 0;
+	}
+
+	.manage-task {
+		display: flex;
+		gap: 0.5rem;
+		margin-bottom: 1.5rem;
+	}
+
+	select {
+		padding: 0.5rem;
+		border-radius: 5px;
+		border: 1px solid #ccc;
+	}
+
+	button {
+		padding: 0.5rem 1rem;
+		border-radius: 5px;
+		border: none;
+		cursor: pointer;
+		background: #38a169;
+		color: #fff;
+	}
+
+	button:hover {
+		background: #2f855a;
+	}
+
+	button.delete {
+		background: #e53e3e;
+	}
+
+	button.delete:hover {
+		background: #c53030;
+	}
+
+	.comments {
+		list-style: none;
+		padding: 0;
+	}
+
+	.comments li {
+		background: #f9f9f9;
+		padding: 0.5rem;
+		margin-bottom: 0.5rem;
+		border-radius: 5px;
+	}
+</style>
