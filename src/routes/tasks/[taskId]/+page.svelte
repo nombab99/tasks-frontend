@@ -105,8 +105,8 @@
 	}
 
 	.page {
-  padding: 1.5rem;
-}
+  		padding: 1.5rem;
+	}
 
 	.back-link {
 		display: inline-block;

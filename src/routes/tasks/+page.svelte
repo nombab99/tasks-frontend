@@ -114,8 +114,8 @@
 	}
 
 	.page {
-  padding: 1.5rem;
-}
+  		padding: 1.5rem;
+	}
 
 	h1, h2 {
 		margin-bottom: 1rem;
@@ -208,32 +208,31 @@
 	}
 
 	.button.small {
-  padding: 0.25rem 0.75rem;
-  font-size: 0.75rem;
-}
-
+  		padding: 0.25rem 0.75rem;
+  		font-size: 0.75rem;
+	}
 
 	.status {
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  text-transform: uppercase;
-}
+		font-size: 0.7rem;
+		font-weight: 600;
+		padding: 0.25rem 0.6rem;
+		border-radius: 999px;
+		text-transform: uppercase;
+	}
 
-.status.new {
-  background: #edf2ff;
-  color: #3730a3;
-}
+	.status.new {
+  		background: #edf2ff;
+  		color: #3730a3;
+	}
 
-.status.in_progress {
-  background: #fff7ed;
-  color: #c2410c;
-}
+	.status.in_progress {
+  		background: #fff7ed;
+  		color: #c2410c;
+	}
 
-.status.done {
-  background: #ecfdf5;
-  color: #065f46;
-}
+	.status.done {
+		background: #ecfdf5;
+		color: #065f46;
+	}
 
 </style>
