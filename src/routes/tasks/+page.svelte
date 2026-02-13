@@ -41,48 +41,67 @@
 	}
 </script>
 
-<h1>Tasks</h1>
+<div class="page">
+	<h1>Tasks</h1>
 
-<ul class="task-list">
-	{#each tasks as task}
-		<li class="task-card">
-			<div class="task-header">
-				<strong>{task.title}</strong>
-				<span class="task-status">{task.status}</span>
-			</div>
-			<div class="task-meta">Due: {task.dueDate}</div>
-			<a class="button" href={`/tasks/${task.taskId}`}>View / Manage</a>
-		</li>
-	{/each}
-</ul>
+	<table class="task-table">
+	<thead>
+		<tr>
+		<th>Title</th>
+		<th>Status</th>
+		<th>Due</th>
+		<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		{#each tasks as task}
+		<tr>
+			<td class="title">{task.title}</td>
+			<td>
+			<span class="status {task.status.toLowerCase()}">
+				{task.status.replace('_', ' ')}
+			</span>
+			</td>
+			<td>{task.dueDate}</td>
+			<td>
+			<a class="button small" href={`/tasks/${task.taskId}`}>
+				View
+			</a>
+			</td>
+		</tr>
+		{/each}
+	</tbody>
+	</table>
 
-<h2>Create Task</h2>
 
-<div class="create-task">
-	<input
-		placeholder="Title"
-		bind:value={title}
-		required
-	/>
+	<h2>Create Task</h2>
 
-	<input
-		placeholder="Description"
-		bind:value={description}
-	/>
+	<div class="create-task">
+		<input
+			placeholder="Title"
+			bind:value={title}
+			required
+		/>
 
-	<select bind:value={status}>
-		<option value="NEW">NEW</option>
-		<option value="IN_PROGRESS">IN_PROGRESS</option>
-		<option value="DONE">DONE</option>
-	</select>
+		<input
+			placeholder="Description"
+			bind:value={description}
+		/>
 
-	<input
-		type="date"
-		bind:value={dueDate}
-		required
-	/>
+		<select bind:value={status}>
+			<option value="NEW">NEW</option>
+			<option value="IN_PROGRESS">IN_PROGRESS</option>
+			<option value="DONE">DONE</option>
+		</select>
 
-	<button on:click={createTask}>Create Task</button>
+		<input
+			type="date"
+			bind:value={dueDate}
+			required
+		/>
+
+		<button on:click={createTask}>Create Task</button>
+	</div>
 </div>
 
 <style>
@@ -94,46 +113,54 @@
 		color: #333;
 	}
 
+	.page {
+  padding: 1.5rem;
+}
+
 	h1, h2 {
 		margin-bottom: 1rem;
 	}
 
-	.task-list {
-		list-style: none;
-		padding: 0;
-		margin: 0 0 2rem 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-		gap: 1rem;
-	}
-
-	.task-card {
+	.task-table {
+		width: 100%;
+		border-collapse: collapse;
 		background: #fff;
-		padding: 1rem;
 		border-radius: 10px;
-		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
+		overflow: hidden;
+		box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+		margin-bottom: 2rem;
 	}
 
-	.task-header {
-		display: flex;
-		justify-content: space-between;
-		margin-bottom: 0.5rem;
-		font-size: 1.1rem;
+	.task-table th,
+	.task-table td {
+		padding: 0.75rem 1rem;
+		text-align: left;
 	}
 
-	.task-status {
-		font-weight: bold;
-		color: #0070f3;
+	.task-table thead {
+		background: #f9fafb;
+		border-bottom: 1px solid #e5e7eb;
 	}
 
-	.task-meta {
-		font-size: 0.9rem;
-		color: #666;
-		margin-bottom: 0.5rem;
+	.task-table th {
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: #555;
 	}
+
+	.task-table tbody tr {
+		border-bottom: 1px solid #eee;
+	}
+
+	.task-table tbody tr:hover {
+		background: #f9fafb;
+	}
+
+	.task-table td.title {
+		font-weight: 600;
+	}
+
 
 	.button {
 		background: #0070f3;
@@ -179,4 +206,34 @@
 	button:hover {
 		background: #2f855a;
 	}
+
+	.button.small {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+
+	.status {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.status.new {
+  background: #edf2ff;
+  color: #3730a3;
+}
+
+.status.in_progress {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.status.done {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
 </style>

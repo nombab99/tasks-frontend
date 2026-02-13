@@ -54,43 +54,46 @@
 	}
 </script>
 
-<a href="/tasks" class="back-link">← Back to list</a>
+<div class="page">
 
-{#if task}
-	<div class="task-detail">
-		<h1>{task.title}</h1>
+	<a href="/tasks" class="back-link">← Back to list</a>
 
-		<div class="task-meta">
-			<p><strong>Status:</strong> {task.status}</p>
-			<p><strong>Due:</strong> {task.dueDate}</p>
+	{#if task}
+		<div class="task-detail">
+			<h1>{task.title}</h1>
+
+			<div class="task-meta">
+				<p><strong>Status:</strong> {task.status}</p>
+				<p><strong>Due:</strong> {task.dueDate}</p>
+			</div>
+
+			<p class="description">{task.description}</p>
+
+			<div class="manage-task">
+				<select bind:value={newStatus}>
+					<option value="NEW">NEW</option>
+					<option value="IN_PROGRESS">IN_PROGRESS</option>
+					<option value="DONE">DONE</option>
+				</select>
+				<button on:click={updateStatus}>Update Status</button>
+				<button on:click={deleteTask} class="delete">Delete Task</button>
+			</div>
+
+			<h2>Comments</h2>
+			<ul class="comments">
+				{#each task.comments as comment}
+					<li>
+						{comment.text}
+						<br />
+						<small>{comment.createdDate}</small>
+					</li>
+				{/each}
+			</ul>
 		</div>
-
-		<p class="description">{task.description}</p>
-
-		<div class="manage-task">
-			<select bind:value={newStatus}>
-				<option value="NEW">NEW</option>
-				<option value="IN_PROGRESS">IN_PROGRESS</option>
-				<option value="DONE">DONE</option>
-			</select>
-			<button on:click={updateStatus}>Update Status</button>
-			<button on:click={deleteTask} class="delete">Delete Task</button>
-		</div>
-
-		<h2>Comments</h2>
-		<ul class="comments">
-			{#each task.comments as comment}
-				<li>
-					{comment.text}
-					<br />
-					<small>{comment.createdDate}</small>
-				</li>
-			{/each}
-		</ul>
-	</div>
-{:else}
-	<p>Loading task...</p>
-{/if}
+	{:else}
+		<p>Loading task...</p>
+	{/if}
+</div>
 
 <style>
 	body {
@@ -100,6 +103,10 @@
 		padding: 1rem;
 		color: #333;
 	}
+
+	.page {
+  padding: 1.5rem;
+}
 
 	.back-link {
 		display: inline-block;
