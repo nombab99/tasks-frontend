@@ -1,1 +1,26 @@
-# Tasks front end
+# Tasks frontend
+
+A Sveltekit Task management frontend that interacts with a Spring Boot graphQL backend.
+
+## Rationale
+
+* Decided to experiement a bit with this as I've never used Svelte before.
+* Basic gist seems to be that SvelteKit allows you to seperate UI and "Server" in an app.
+* Exposed routes are stored in `**/src/routes/...`
+
+I worked through 2 interations:
+
+1)  Originally `**/page.svelete` UI pages called  `**/+page.server.ts` "server" pages and these `**/+page.server.ts` pages contained graphQL queries.
+2)  This evolved to removing the `**/+page.server.ts` "server" layer, adding a REST api in `routes/api` that exposed the graphQL queries, and changing `**/page.svelete` UI pages to just work with relevant `paths` and `http` verbs.  :thinking:  Not sure if this is an anti-pattern or not! But was fun to do at least. :thinking:
+
+
+## How to run
+
+* Ensure that <https://github.com/nombab/tasks-backend> is running locally
+* `npm install` to install dependecies
+* `npm run dev` to run app
+* access main page at <http://localhost:5173/tasks>
+
+## TODO
+
+* Handle an unavailable backend more gracefully
