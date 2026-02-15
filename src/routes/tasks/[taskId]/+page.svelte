@@ -80,15 +80,23 @@
 			</div>
 
 			<h2>Comments</h2>
-			<ul class="comments">
-				{#each task.comments as comment}
-					<li>
-						{comment.text}
-						<br />
-						<small>{comment.createdDate}</small>
-					</li>
-				{/each}
-			</ul>
+			{#if task.comments === null}
+				<p class="forbidden"><em>You do not have permission to view comments.</em></p>
+			{:else if task.comments.length === 0}
+				<p>No comments yet.</p>
+			{:else}
+				<ul class="comments">
+					{#each task.comments as comment}
+						<li>
+							{comment.text}
+							<br />
+							<small>{comment.createdDate}</small>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+
+
 		</div>
 	{:else}
 		<p>Loading task...</p>
@@ -180,5 +188,11 @@
 		padding: 0.5rem;
 		margin-bottom: 0.5rem;
 		border-radius: 5px;
+	}
+
+	.forbidden em {
+		color: #e53e3e;
+		font-style: normal;
+		font-weight: bold;
 	}
 </style>
