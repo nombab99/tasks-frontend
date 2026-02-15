@@ -16,9 +16,12 @@ export const GET: RequestHandler = async () => {
         }
     `;
 
-    const data = await graphqlRequest(query);
-
-    return json(data.allTasks);
+    try {
+        const data = await graphqlRequest(query);
+        return json(data.allTasks);
+    } catch (err: any) {
+        return json({ error: err.message }, { status: err.status || 503 });
+    }
 };
 
 // POST /api/tasks → create a new task
@@ -39,7 +42,10 @@ export const POST: RequestHandler = async ({ request }) => {
 		}
 	`;
 
-	await graphqlRequest(mutation, { input: { title, description, status, dueDate } });
-
-	return json({ success: true }, { status: 201 });
+	try {
+		await graphqlRequest(mutation, { input: { title, description, status, dueDate } });
+		return json({ success: true }, { status: 201 });
+	} catch (err: any) {
+		return json({ error: err.message }, { status: err.status || 503 });
+	}
 };

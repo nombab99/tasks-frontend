@@ -1,4 +1,8 @@
 <script lang="ts">
+
+	let errorMessage = '';
+
+
 	import { onMount } from 'svelte';
 
 	type Task = {
@@ -19,6 +23,13 @@
 	// Load tasks
 	async function loadTasks() {
 		const res = await fetch('/api/tasks');
+		if (!res.ok) {
+			// Extract error message from response
+			const errorData = await res.json();
+			errorMessage = errorData.error || 'Failed to load tasks';
+			return; // stop further execution
+		}
+		errorMessage = '';
 		tasks = await res.json();
 	}
 
@@ -34,7 +45,7 @@
 		if (!res.ok) {
 			// Extract error message from response
 			const errorData = await res.json();
-			alert(errorData.error || 'Failed to create task');
+			errorMessage = errorData.error || 'Failed to create task';
 			return; // stop further execution
 		}
 
@@ -43,13 +54,23 @@
 		description = '';
 		status = 'NEW';
 		dueDate = '';
+		errorMessage = '';
+
 
 		await loadTasks();
 	}
 </script>
 
 <div class="page">
+
+	{#if errorMessage}
+		<div class="error-box">
+			{errorMessage}
+		</div>	
+	{/if}
+
 	<h1>Tasks</h1>
+
 
 	<table class="task-table">
 	<thead>
@@ -240,6 +261,19 @@
 	.status.done {
 		background: #ecfdf5;
 		color: #065f46;
+	}
+
+	.error-box {
+		background: #fee2e2;           /* light red background */
+		color: #991b1b;                /* dark red text */
+		border: 1px solid #fca5a5;     /* soft red border */
+		padding: 1rem 1.5rem;
+		border-radius: 8px;
+		max-width: 500px;
+		margin: 1.5rem auto;           /* centers horizontally */
+		text-align: center;
+		font-weight: 600;
+		box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 	}
 
 </style>

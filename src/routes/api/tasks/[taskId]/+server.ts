@@ -20,13 +20,17 @@ export const GET: RequestHandler = async ({ params }) => {
         }
     `;
 
-    const data = await graphqlRequest(query, { taskId: params.taskId });
+    try {
+        const data = await graphqlRequest(query, { taskId: params.taskId });
 
-    if (!data.tasks || data.tasks.length === 0) {
-        return json({ error: 'Task not found' }, { status: 404 });
+        if (!data.tasks || data.tasks.length === 0) {
+            return json({ error: 'Task not found' }, { status: 404 });
+        }
+
+        return json(data.tasks[0]);
+    } catch (err: any) {
+        return json({ error: err.message }, { status: err.status || 503 });
     }
-
-    return json(data.tasks[0]);
 };
 
 // PATCH (update status)
@@ -46,14 +50,18 @@ export const PATCH: RequestHandler = async ({ params, request }) => {
     `;
 
     // Pass taskId and status inside 'input'
-    await graphqlRequest(mutation, {
-        input: {
-            taskId: params.taskId,
-            status: body.status
-        }
-    });
+    try {
+        await graphqlRequest(mutation, {
+            input: {
+                taskId: params.taskId,
+                status: body.status
+            }
+        });
 
-    return json({ success: true });
+        return json({ success: true });
+    } catch (err: any) {
+        return json({ error: err.message }, { status: err.status || 503 });
+    }
 };
 
 // DELETE (delete task)
@@ -64,7 +72,10 @@ export const DELETE: RequestHandler = async ({ params }) => {
         }
     `;
 
-    await graphqlRequest(mutation, { taskId: params.taskId });
-
-    return json({ success: true });
+    try {
+        await graphqlRequest(mutation, { taskId: params.taskId });
+        return json({ success: true });
+    } catch (err: any) {
+        return json({ error: err.message }, { status: err.status || 503 });
+    }
 };

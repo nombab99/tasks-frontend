@@ -21,10 +21,20 @@
 	let task: Task | null = null;
 	let newStatus = '';
 
+	let errorMessage = '';
+
+
 	async function loadTask() {
 		const { taskId } = get(page).params;
 
 		const res = await fetch(`/api/tasks/${taskId}`);
+		if (!res.ok) {
+			// Extract error message from response
+			const errorData = await res.json();
+			errorMessage = errorData.error || 'Failed to load task';
+			return; // stop further execution
+		}
+		errorMessage = '';
 		task = await res.json();
 
 		if (task) newStatus = task.status;
@@ -35,11 +45,18 @@
 	async function updateStatus() {
 		if (!task) return;
 
-		await fetch(`/api/tasks/${task.taskId}`, {
+		const res = await fetch(`/api/tasks/${task.taskId}`, {
 			method: 'PATCH',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({ status: newStatus })
 		});
+		if (!res.ok) {
+			// Extract error message from response
+			const errorData = await res.json();
+			errorMessage = errorData.error || 'Failed to update task';
+			return; // stop further execution
+		}
+		errorMessage = '';
 
 		await loadTask();
 	}
@@ -48,13 +65,26 @@
 		if (!task) return;
 		if (!confirm('Delete this task?')) return;
 
-		await fetch(`/api/tasks/${task.taskId}`, { method: 'DELETE' });
+		const res = await fetch(`/api/tasks/${task.taskId}`, { method: 'DELETE' });
+		if (!res.ok) {
+			// Extract error message from response
+			const errorData = await res.json();
+			errorMessage = errorData.error || 'Failed to delete task';
+			return; // stop further execution
+		}
+		errorMessage = '';
 
 		window.location.href = '/tasks';
 	}
 </script>
 
 <div class="page">
+
+	{#if errorMessage}
+		<div class="error-box">
+			{errorMessage}
+		</div>	
+	{/if}
 
 	<a href="/tasks" class="back-link">← Back to list</a>
 
@@ -194,5 +224,18 @@
 		color: #e53e3e;
 		font-style: normal;
 		font-weight: bold;
+	}
+
+	.error-box {
+		background: #fee2e2;           /* light red background */
+		color: #991b1b;                /* dark red text */
+		border: 1px solid #fca5a5;     /* soft red border */
+		padding: 1rem 1.5rem;
+		border-radius: 8px;
+		max-width: 500px;
+		margin: 1.5rem auto;           /* centers horizontally */
+		text-align: center;
+		font-weight: 600;
+		box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 	}
 </style>

@@ -33,18 +33,28 @@ export async function graphqlRequest(
     console.log('Headers:', allHeaders);
     console.log('Body:', JSON.stringify({ query, variables }, null, 2));
 
-    const res = await fetch(GRAPHQL_URL, {
-        method: 'POST',
-        headers: allHeaders,
-        body: JSON.stringify({ query, variables })
-    });
+    try {
+        const res = await fetch(GRAPHQL_URL, {
+            method: 'POST',
+            headers: allHeaders,
+            body: JSON.stringify({ query, variables })
+        });
 
-    const json = await res.json();
+        if (!res.ok) {
+            // e.g., server returned 500, 502, 503
+            throw new Error(`GraphQL server returned ${res.status} ${res.statusText}`);
+        }
 
-    if (json.errors) {
-        console.warn('GraphQL partial errors:', json.errors);
-        // Don't throw, just log
+        const json = await res.json();
+
+        if (json.errors) {
+            console.warn('GraphQL partial errors:', json.errors);
+        }
+
+        return json.data;
+    } catch (err: any) {
+        console.error('GraphQL request failed:', err.message);
+        // This will propagate to SvelteKit endpoints/pages
+        throw error(503, 'GraphQL server is unavailable. Please try again later.');
     }
-    
-    return json.data;
 }
