@@ -34,20 +34,23 @@ export const PATCH: RequestHandler = async ({ params, request }) => {
     const body = await request.json();
 
     if (!body.status) {
-		return json({ error: 'Missing status' }, { status: 400 });
-	}
+        return json({ error: 'Missing status' }, { status: 400 });
+    }
 
     const mutation = `
-        mutation ($taskId: ID!, $status: String!) {
-            updateTaskStatus(taskId: $taskId, status: $status) {
+        mutation ($input: UpdateTaskStatusInput!) {
+            updateTaskStatus(input: $input) {
                 taskId
             }
         }
     `;
 
+    // Pass taskId and status inside 'input'
     await graphqlRequest(mutation, {
-        taskId: params.taskId,
-        status: body.status
+        input: {
+            taskId: params.taskId,
+            status: body.status
+        }
     });
 
     return json({ success: true });
