@@ -24,14 +24,21 @@
 
 	onMount(loadTasks);
 
-	// Create task
 	async function createTask() {
-		await fetch('/api/tasks', {
+		const res = await fetch('/api/tasks', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({ title, description, status, dueDate })
 		});
 
+		if (!res.ok) {
+			// Extract error message from response
+			const errorData = await res.json();
+			alert(errorData.error || 'Failed to create task');
+			return; // stop further execution
+		}
+
+		// Success: reset form
 		title = '';
 		description = '';
 		status = 'NEW';
