@@ -20,7 +20,14 @@ I worked through 2 interations:
 * `npm install` to install dependecies
 * `npm run dev` to run app
 * access main page at <http://localhost:5173/tasks>
+* Field level AUTHZ in the backend: To switch roles (can or can't read comments) set `insecure-config/api-key.txt` to 
+```
+secret123ADMIN  : has authZ to read comments
+secret123       : has no authZ to read comments
+```
+A PRODUCTION setup would have an API Gateway and would be using OAUTH2 and JWT and Scopes for AuthZ
 
 ## TODO
 
-* Handle an unavailable backend more gracefully
+* Make code more modular!
+* Read up more about SvelteKit to see where/how to make improvements
