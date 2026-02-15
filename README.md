@@ -29,5 +29,9 @@ A PRODUCTION setup would have an API Gateway and would be using OAUTH2 and JWT a
 
 ## TODO
 
+* Unit test server utilities (graphqlRequest)
+* Unit test API routes (+server.ts)
+* Component test Svelte UI
 * Make code more modular!
 * Read up more about SvelteKit to see where/how to make improvements
+
