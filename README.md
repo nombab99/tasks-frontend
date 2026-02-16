@@ -27,11 +27,20 @@ secret123       : has no authZ to read comments
 ```
 A PRODUCTION setup would have an API Gateway and would be using OAUTH2 and JWT and Scopes for AuthZ
 
+
+# Tests
+
+## Unit tests
+
+* `npx vitest run --coverage` to run AI provided tests with coverage on graphqlRequest server code and API routes. 
+
 ## TODO
 
-* Unit test server utilities (graphqlRequest)
-* Unit test API routes (+server.ts)
-* Component test Svelte UI
-* Make code more modular!
+* Component test Svelte UI...maybe...
+* Playright e2e testing
+* improve CSS/look at Tailwind CSS
 * Read up more about SvelteKit to see where/how to make improvements
+
+
+
 

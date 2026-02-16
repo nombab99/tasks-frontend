@@ -28,10 +28,10 @@ export async function graphqlRequest(
     };
 
     // Log the request
-    console.log('GraphQL Request:');
-    console.log('URL:', GRAPHQL_URL);
-    console.log('Headers:', allHeaders);
-    console.log('Body:', JSON.stringify({ query, variables }, null, 2));
+    //console.log('GraphQL Request:');
+    //console.log('URL:', GRAPHQL_URL);
+    //console.log('Headers:', allHeaders);
+    //console.log('Body:', JSON.stringify({ query, variables }, null, 2));
 
     try {
         const res = await fetch(GRAPHQL_URL, {
