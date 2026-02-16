@@ -8,10 +8,11 @@ A Sveltekit Task management frontend that interacts with a Spring Boot graphQL b
 * Basic gist seems to be that SvelteKit allows you to seperate UI and "Server" in an app.
 * Exposed routes are stored in `**/src/routes/...`
 
-I worked through 2 interations:
+I worked through 2 interations but a 3rd would also make sense:
 
 1)  Originally `**/page.svelete` UI pages called  `**/+page.server.ts` "server" pages and these `**/+page.server.ts` pages contained graphQL queries.
 2)  This evolved to removing the `**/+page.server.ts` "server" layer, adding a REST api in `routes/api` that exposed the graphQL queries, and changing `**/page.svelete` UI pages to just work with relevant `paths` and `http` verbs.  :thinking:  Not sure if this is an anti-pattern or not! But was fun to do at least. :thinking:
+3)  Abstract out the Task actons available into a TaskService or TaskClient that hides the actual API calls (so the backend can be REST or GraphQL or anything infact). This abstraction could even becomes an external provided dependency added to this application.
 
 
 ## How to run
